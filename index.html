@@ -361,25 +361,6 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 
 
 
-/* MANUEL EMPIRE — Liquid Glass entrance slider */
-.me-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#050505;color:#f7f4ed;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
-.me-intro::before{content:"";position:absolute;width:min(80vw,760px);height:min(80vw,760px);border-radius:50%;background:radial-gradient(circle,rgba(191,157,94,.10),rgba(191,157,94,0) 68%);filter:blur(24px);pointer-events:none}
-.me-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.me-intro-content{position:relative;z-index:1;width:min(90vw,520px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 18px}
-.me-intro-kicker{margin:0 0 19px;color:rgba(244,240,230,.65);font-size:10px;letter-spacing:.32em;text-transform:uppercase}
-.me-intro-title{margin:0;color:#f7f4ed;font-family:Georgia,'Times New Roman',serif;font-size:clamp(27px,5vw,43px);font-weight:500;letter-spacing:.16em;line-height:1.25}
-.me-intro-tagline{margin:15px 0 0;color:#cdb17a;font-size:9px;letter-spacing:.28em;text-transform:uppercase}
-.me-intro-instruction{margin:75px 0 22px;color:rgba(247,244,237,.88);font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
-.me-glass-track{position:relative;width:min(390px,78vw);height:70px;border-radius:999px;background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 48%,rgba(255,255,255,.055));backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:inset 0 1px 1px rgba(255,255,255,.19),inset 0 -1px 1px rgba(255,255,255,.035),0 12px 38px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.075);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.me-glass-track::before{content:"";position:absolute;left:22px;right:22px;top:1px;height:18px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent);filter:blur(5px);pointer-events:none}
-.me-glass-thumb{position:absolute;left:4px;top:4px;width:60px;height:60px;border:0;border-radius:50%;display:grid;place-items:center;color:#d2b477;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.045));box-shadow:inset 0 1px 1px rgba(255,255,255,.24),0 3px 18px rgba(0,0,0,.22),0 0 25px rgba(198,165,103,.10);cursor:grab;touch-action:none;transition:background .25s ease;outline:none}
-.me-glass-thumb:active{cursor:grabbing;background:rgba(255,255,255,.20)}
-.me-glass-thumb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.me-intro-hint{margin:17px 0 0;color:rgba(247,244,237,.38);font-size:9px;letter-spacing:.12em}
-body.me-intro-active{overflow:hidden}
-@media(max-width:600px){.me-intro-instruction{margin-top:64px}.me-glass-track{height:64px}.me-glass-thumb{width:54px;height:54px}.me-intro-content{padding:24px 12px}}
-@media(prefers-reduced-motion:reduce){.me-intro,.me-glass-thumb{transition:none}}
-
 </style>
 <style>
 /* Side navigation category pop-out */
@@ -458,22 +439,7 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
 <meta name="theme-color" content="#ffffff">
 <style id="me-accessibility-polish">a:focus-visible,button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b89452!important;outline-offset:3px!important}::selection{background:#d9bd83;color:#171613}</style>
 </head>
-<body class="me-intro-active">
-
-<div class="me-intro" id="meIntro" role="dialog" aria-modal="true" aria-label="Welcome to MANUEL EMPIRE">
-  <div class="me-intro-content">
-    <p class="me-intro-kicker">WELCOME TO</p>
-    <h2 class="me-intro-title">MANUEL EMPIRE</h2>
-    <p class="me-intro-tagline">WEAR YOUR IDENTITY</p>
-    <p class="me-intro-instruction">SLIDE RIGHT TO ENTER</p>
-    <div class="me-glass-track" id="meGlassTrack">
-      <button class="me-glass-thumb" id="meGlassThumb" type="button" aria-label="Slide right to enter MANUEL EMPIRE" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <p class="me-intro-hint">A considered entrance. A world of your own.</p>
-  </div>
-</div>
+<body>
 
 <header class="site-header"><h1 class="brand"><img class="brand-mark" src="IMG_6461.png" alt=""><span>MANUEL EMPIRE</span></h1></header>
 <nav class="side-nav" aria-label="Main navigation">
@@ -551,51 +517,6 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
 })();
 </script>
 
-<script>
-(()=>{
-  const overlay=document.getElementById('meIntro');
-  const track=document.getElementById('meGlassTrack');
-  const thumb=document.getElementById('meGlassThumb');
-  if(!overlay||!track||!thumb)return;
-  let startX=0,currentX=0,maxX=0,dragging=false,entered=false;
-  const bounds=()=>Math.max(0,track.clientWidth-thumb.offsetWidth-8);
-  const paint=x=>{
-    currentX=Math.max(0,Math.min(maxX,x));
-    thumb.style.transform='translateX('+currentX+'px)';
-    thumb.setAttribute('aria-valuenow',String(Math.round(maxX?currentX/maxX*100:0)));
-  };
-  const finish=()=>{
-    if(entered)return;
-    entered=true;
-    overlay.classList.add('is-leaving');
-    document.body.classList.remove('me-intro-active');
-    window.setTimeout(()=>overlay.remove(),900);
-  };
-  const down=e=>{
-    if(entered)return;
-    maxX=bounds();startX=e.clientX-currentX;dragging=true;
-    if(thumb.setPointerCapture)thumb.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  };
-  const move=e=>{
-    if(!dragging||entered)return;
-    paint(e.clientX-startX);
-    if(maxX>0&&currentX>=maxX*.82)finish();
-  };
-  const up=()=>{if(!dragging)return;dragging=false;if(!entered)paint(0);};
-  thumb.addEventListener('pointerdown',down);
-  thumb.addEventListener('pointermove',move);
-  thumb.addEventListener('pointerup',up);
-  thumb.addEventListener('pointercancel',up);
-  thumb.addEventListener('keydown',e=>{
-    if(entered)return;
-    if(e.key==='ArrowRight'){e.preventDefault();maxX=bounds();paint(currentX+Math.max(24,maxX*.12));if(currentX>=maxX*.82)finish();}
-    if(e.key==='Home'){e.preventDefault();paint(0);}
-    if(e.key==='End'){e.preventDefault();finish();}
-  });
-  window.addEventListener('resize',()=>{if(!entered){maxX=bounds();paint(0);}});
-})();
-</script>
 
 </body>
 </html>
