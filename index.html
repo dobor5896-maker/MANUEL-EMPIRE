@@ -438,6 +438,7 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <style id="me-accessibility-polish">a:focus-visible,button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b89452!important;outline-offset:3px!important}::selection{background:#d9bd83;color:#171613}</style>
+<link rel="preconnect" href="https://images.weserv.nl" crossorigin>
 </head>
 <body>
 
@@ -508,7 +509,7 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
  let showingSecond=false;
  window.setInterval(()=>{
    showingSecond=!showingSecond;
-   if(showingSecond && !second.src) second.src=second.dataset.src;
+   if(showingSecond && !second.hasAttribute("src")) second.src=second.dataset.src;
    first.classList.toggle('is-hidden',showingSecond);
    kicker.classList.toggle('is-hidden',showingSecond);
    second.classList.toggle('is-visible',showingSecond);
