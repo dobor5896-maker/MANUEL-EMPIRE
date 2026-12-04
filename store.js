@@ -12,6 +12,7 @@ const ME_PRODUCTS = [
  {id:"jeans-05",name:"JEANS 05",category:"Men",type:"Jeans",section:"jeans",images:["12.JPG"],description:"A closer look at this MANUEL EMPIRE denim piece.",sizes:["M","L","XL"],colors:["Gray","Black","White","Pink"]}
 ];
 const ME_CART_KEY = "manuel-empire-cart-v1";
+const meOptimizedImage = (file,width=900) => `https://images.weserv.nl/?url=manuelempire.com%2F${encodeURIComponent(file)}&w=${width}&q=78&output=webp`;
 const ME_PRODUCT_PRICE = 25000;
 const meMoney = value => new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(value);
 let meMemoryCart = [];
@@ -38,7 +39,7 @@ const meProductCard = product => {
   return `
 <article class="shop-card" data-category="${product.category.toLowerCase()}" data-name="${product.name.toLowerCase()}" data-gallery-images="${product.images.join("|")}">
   <div class="shop-image">
-    <img src="${product.images[0]}" alt="${product.name}" loading="lazy" data-gallery-image data-gallery-index="0">
+    <img src="${meOptimizedImage(product.images[0],900)}" alt="${product.name}" loading="lazy" decoding="async" data-gallery-image data-gallery-index="0">
     ${product.images.length>1?'<button class="gallery-arrow gallery-prev" type="button" data-gallery-step="-1" aria-label="Previous product image">‹</button><button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Next product image">›</button><span class="gallery-count" data-gallery-count>1 / '+product.images.length+'</span>':''}
     <span class="image-tag">MANUEL EMPIRE</span>
     <button class="wishlist-button" type="button" data-wishlist="${product.id}" aria-label="Add ${product.name} to wishlist" aria-pressed="false">♡</button>
@@ -74,7 +75,7 @@ const meRenderCart = () => {
   if(!cart.length){host.innerHTML='<div class="empty-bag"><p class="eyebrow">YOUR BAG</p><h2>Your bag is waiting.</h2><p>Find the pieces that feel like you.</p><a class="gold-button" href="collection.html">Discover the collection</a></div>';document.querySelector("[data-cart-summary]")?.setAttribute("hidden","");return;}
   document.querySelector("[data-cart-summary]")?.removeAttribute("hidden");
   host.innerHTML=cart.map((item,index)=>{const p=ME_PRODUCTS.find(product=>product.id===item.id);if(!p)return "";return `
-  <article class="bag-item"><img src="${p.images[0]}" alt="${p.name}"><div class="bag-info"><p class="shop-category">${p.category} · ${p.type}</p><h3>${p.name}</h3><p>Size: ${item.size} <span>·</span> Colour: ${item.color}</p><strong>${meMoney(ME_PRODUCT_PRICE)} each</strong><div class="quantity-control"><button type="button" data-qty="-1" data-index="${index}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Increase quantity">+</button><button type="button" class="remove-item" data-remove="${index}">Remove</button></div></div></article>`;}).join("");
+  <article class="bag-item"><img src="${meOptimizedImage(p.images[0],480)}" alt="${p.name}" loading="lazy" decoding="async"><div class="bag-info"><p class="shop-category">${p.category} · ${p.type}</p><h3>${p.name}</h3><p>Size: ${item.size} <span>·</span> Colour: ${item.color}</p><strong>${meMoney(ME_PRODUCT_PRICE)} each</strong><div class="quantity-control"><button type="button" data-qty="-1" data-index="${index}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Increase quantity">+</button><button type="button" class="remove-item" data-remove="${index}">Remove</button></div></div></article>`;}).join("");
 };
 const meOrderText = (details) => {
  const cart=meReadCart();
@@ -102,7 +103,7 @@ document.addEventListener("click",event=>{
      const current=Number(image.dataset.galleryIndex||0);
      const step=Number(galleryButton.dataset.galleryStep||0);
      const next=(current+step+images.length)%images.length;
-     image.src=images[next];
+     image.src=meOptimizedImage(images[next],900);
      image.dataset.galleryIndex=String(next);
      const count=card.querySelector("[data-gallery-count]");
      if(count)count.textContent=(next+1)+" / "+images.length;
