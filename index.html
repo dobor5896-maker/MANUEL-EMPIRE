@@ -452,8 +452,8 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
 <main id="home">
 <section class="hero">
 <div class="hero-copy"><p class="kicker">MANUEL EMPIRE · WEAR YOUR IDENTITY</p><h2>DRESS LIKE<br>YOU <span>MEAN IT.</span></h2><div class="hero-actions"><a class="primary-link" href="collection.html">Shop now</a></div></div>
-<img class="hero-image hero-image-a" src="A647A39C-ACEB-4CA0-A1F2-3A6843D99B3D.png" alt="MANUEL EMPIRE campaign look">
-<img class="hero-image hero-image-b" src="IMG_6462.jpeg" alt="MANUEL EMPIRE campaign look" aria-hidden="true">
+<img class="hero-image hero-image-a" src="https://images.weserv.nl/?url=manuelempire.com%2FA647A39C-ACEB-4CA0-A1F2-3A6843D99B3D.png&w=1800&q=78&output=webp" alt="MANUEL EMPIRE campaign look" loading="eager" fetchpriority="high" decoding="async">
+<img class="hero-image hero-image-b" data-src="https://images.weserv.nl/?url=manuelempire.com%2FIMG_6462.jpeg&w=1800&q=78&output=webp" alt="MANUEL EMPIRE campaign look" aria-hidden="true" loading="lazy" decoding="async">
 <div class="hero-caption">New collection<br>MANUEL EMPIRE</div>
 </section>
 
@@ -467,10 +467,10 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
     <p>Explore the style direction of MANUEL EMPIRE. Discover the collection and find the pieces that feel like you.</p>
   </div>
   <div class="look-grid">
-    <article class="look-card"><a href="collection.html"><img src="1.JPG" alt="Clean everyday T-shirt styling" loading="lazy"></a><h3>The everyday edit</h3><p>Easy essentials. Strong presence.</p><a class="look-link" href="collection.html">Explore the look</a></article>
-    <article class="look-card"><a href="collection.html"><img src="7.JPG" alt="Modern streetwear styling" loading="lazy"></a><h3>Street, refined</h3><p>Contemporary style with character.</p><a class="look-link" href="collection.html">Explore the look</a></article>
-    <article class="look-card"><a href="collection.html"><img src="15.JPG" alt="Curated neutral fashion outfit" loading="lazy"></a><h3>The neutral story</h3><p>Quiet tones. Confident details.</p><a class="look-link" href="collection.html">Explore the look</a></article>
-    <article class="look-card"><a href="collection.html"><img src="18.JPG" alt="Effortless contemporary fashion" loading="lazy"></a><h3>Everyday presence</h3><p>Looks that move with you.</p><a class="look-link" href="collection.html">Explore the look</a></article>
+    <article class="look-card"><a href="collection.html"><img src="1.JPG" alt="Clean everyday T-shirt styling" loading="lazy" decoding="async"></a><h3>The everyday edit</h3><p>Easy essentials. Strong presence.</p><a class="look-link" href="collection.html">Explore the look</a></article>
+    <article class="look-card"><a href="collection.html"><img src="7.JPG" alt="Modern streetwear styling" loading="lazy" decoding="async"></a><h3>Street, refined</h3><p>Contemporary style with character.</p><a class="look-link" href="collection.html">Explore the look</a></article>
+    <article class="look-card"><a href="collection.html"><img src="15.JPG" alt="Curated neutral fashion outfit" loading="lazy" decoding="async"></a><h3>The neutral story</h3><p>Quiet tones. Confident details.</p><a class="look-link" href="collection.html">Explore the look</a></article>
+    <article class="look-card"><a href="collection.html"><img src="18.JPG" alt="Effortless contemporary fashion" loading="lazy" decoding="async"></a><h3>Everyday presence</h3><p>Looks that move with you.</p><a class="look-link" href="collection.html">Explore the look</a></article>
   </div>
 </section>
 <section class="editorial-strip">
@@ -482,7 +482,7 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
     <p class="eyebrow">THE MANUEL EMPIRE POINT OF VIEW</p>
     <h2><span>STYLE IS HOW YOU</span> <strong>INTRODUCE YOURSELF.</strong></h2>
   </div>
-  <div class="story-mark" aria-label="Manuel Empire Wear Your Identity image"><img src="Look%20FLY%20.jpg" alt="MANUEL EMPIRE fashion look"></div>
+  <div class="story-mark" aria-label="Manuel Empire Wear Your Identity image"><img src="https://images.weserv.nl/?url=manuelempire.com%2FLook%20FLY%20.jpg&w=1200&q=78&output=webp" alt="MANUEL EMPIRE fashion look" loading="lazy" decoding="async"></div>
 </section>
 <section class="benefits" id="service">
 <div class="benefit"><svg viewBox="0 0 24 24"><path d="M2 7h13v11H2zM15 11h4l3 3v4h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div><strong>Delivery information</strong><span>Options confirmed with your order</span></div></div>
@@ -508,6 +508,7 @@ body.categories-open .category-popout{opacity:1;visibility:visible;transform:tra
  let showingSecond=false;
  window.setInterval(()=>{
    showingSecond=!showingSecond;
+   if(showingSecond && !second.src) second.src=second.dataset.src;
    first.classList.toggle('is-hidden',showingSecond);
    kicker.classList.toggle('is-hidden',showingSecond);
    second.classList.toggle('is-visible',showingSecond);
